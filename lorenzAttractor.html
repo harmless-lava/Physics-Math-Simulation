@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lorenz Attractor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        #container {
+            margin: 20px auto;
+            width: 600px;
+            height: 600px;
+            border: 1px solid #ccc;
+            background-color: white;
+        }
+
+        .controls {
+            margin-top: 20px;
+        }
+
+        .controls button,
+        .controls input {
+            margin: 5px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .controls span {
+            font-size: 16px;
+            margin: 0 10px;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+</head>
+
+<body>
+    <h1>Physics & Math Visualization</h1>
+    <div id="container"></div>
+    <div class="controls">
+        <button id="btn_startstop" onclick="startStop()">START</button>
+        <button id="btn_reset" onclick="reset()">RESET</button>
+        <button id="btn_decrease" onclick="decrease()">DECREASE ρ</button>
+        <button id="btn_increase" onclick="increase()">INCREASE ρ</button>
+        <br>
+        <label for="sl_rho">ρ:</label>
+        <input type="range" id="sl_rho" min="1" max="35" step="1" oninput="updateSlider('sl_rho', 'rhovalue')">
+        <span id="rhovalue">28</span>
+    </div>
+    <p>Time: <span id="timefield">0.00</span></p>
+    <script src="lorenzAttractor.js"></script>
+</body>
+
+</html>
